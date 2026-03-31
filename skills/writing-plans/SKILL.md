@@ -113,6 +113,27 @@ Every step must contain the actual content an engineer needs. These are **plan f
 - Steps that describe what to do without showing how (code blocks required for code steps)
 - References to types, functions, or methods not defined in any task
 
+## Fehlerverhalten explizit spezifizieren
+
+**Spezifiziere immer den Fehlerfall, nicht nur den Erfolgsfall.**
+
+KI-Agenten (und Menschen) neigen dazu, bei unklaren Specs "irgendetwas" zu finden das irgendwie funktioniert — fuzzy matching, numeric equivalence, Fallbacks. Das kaschiert echte Fehler im Datenfluss.
+
+**Regel:** Wenn eine Operation exakt sein muss, schreib das explizit — und schreib was passieren soll wenn kein Treffer gefunden wird.
+
+❌ Zu vage:
+> "Finde den Beat mit der ID X"
+
+✅ Klar spezifiziert:
+> "Suche `beats` nach exaktem Feldwert: `beat.id === targetId` (String-Vergleich, kein parseInt, kein includes). Wenn kein Treffer → `throw new Error('Beat not found: ' + targetId)`. Kein Fallback, kein fuzzy match."
+
+**Warum:** Robustheit bedeutet früh und laut scheitern wenn Daten nicht stimmen — nicht still irgendwas finden. Ein Fehler der sofort sichtbar ist, ist besser als ein falsches Ergebnis das erst später auffällt.
+
+**Checkliste für jeden Schritt mit Datenzugriff:**
+- [ ] Ist der Match-Mechanismus exakt definiert (welches Feld, welcher Vergleich)?
+- [ ] Was passiert wenn kein Treffer → Fehler oder Exception?
+- [ ] Gibt es einen Fallback? Wenn ja: ist er explizit gewollt und begründet?
+
 ## Remember
 - Exact file paths always
 - Complete code in every step — if a step changes code, show the code
